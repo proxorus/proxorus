@@ -6,7 +6,17 @@ const path = require("path");
 const MarkdownIt = require("markdown-it");
 
 const SCRIPT_DIR = __dirname;
-const REPO_ROOT = path.resolve(SCRIPT_DIR, "..", "..");
+
+const argv = process.argv.slice(2);
+let rootArg = null;
+for (let i = 0; i < argv.length; i++) {
+  if (argv[i] === "--root" && argv[i + 1]) {
+    rootArg = argv[i + 1];
+    i++;
+  }
+}
+
+const REPO_ROOT = rootArg ? path.resolve(rootArg) : path.resolve(SCRIPT_DIR, "..", "..");
 const OUT_DIR = path.join(REPO_ROOT, "html");
 
 const SKIP_DIRS = new Set(["node_modules", ".git", ".opencode", "html"]);
@@ -184,7 +194,7 @@ function findArtifacts() {
         walk(abs, rel);
       } else if (entry.isFile() && entry.name.endsWith(".md")) {
         const isAdr = relDir === "docs/adr";
-        if (ARTIFACT_BASENAMES.has(entry.name) || isAdr) {
+        if (ARTIFACT_BASENAMES.has(entry.name) || isAdr || entry.name.startsWith("evaluation-")) {
           artifacts.push({ abs, rel });
         }
       }
