@@ -4,7 +4,8 @@
     "@opencode-ai/plugin": "1.17.11"
   },
   "scripts": {
-    "test": "agnix . && node --test"
+    "test": "agnix . && node --test",
+    "prepare": "git config core.hooksPath hooks || true"
   },
   "devDependencies": {
     "agnix": "0.61.0"
