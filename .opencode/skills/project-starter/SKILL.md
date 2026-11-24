@@ -120,12 +120,13 @@ Execute phases sequentially. Each phase activates specific role skills. Guard-Ag
 
 ### Task Decomposition & Estimation
 
-**Activate:** `project-manager`, `ai-ops-engineer`, `system-architect`, `domain-analyst`
+**Activate:** `project-manager`, `post-task`, `ai-ops-engineer`, `system-architect`, `domain-analyst`
 
 **Workflow:**
-1. Load `project-manager` skill — decompose design specs into tasks (template: `task-decomposition.md`), estimate time per task (human-only + agent-assisted), aggregate per implementation phase
-2. Load `ai-ops-engineer` skill — token budgets per role and phase from task volume
-3. Produce task decomposition with estimates (appendix to sign-off package)
+1. Load `post-task` skill — produce the task set from the design specs (grilling → spec → vertical slices → DoD постановки), granularity one task per context window
+2. Load `project-manager` skill — transcribe the approved task set into `task-decomposition.md`, estimate time per task (human-only + agent-assisted), aggregate per implementation phase
+3. Load `ai-ops-engineer` skill — token budgets per role and phase from task volume
+4. Produce task decomposition with estimates (appendix to sign-off package)
 
 **Gate:** [Guard-Agent] — verify decomposition complete, no open questions from design remain
 

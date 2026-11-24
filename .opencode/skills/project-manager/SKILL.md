@@ -58,8 +58,8 @@ Owns estimation, team composition, token budgets, and customer communication.
 
 ### Time estimates (two scenarios in parallel)
 1. **Precondition** — estimates are produced only after final design documents exist and tasks are decomposed. Never estimate from Phase 1-2 outputs alone.
-2. **Decompose first** — break each design spec into implementable tasks (template: `task-decomposition.md`)
-3. **Project dependencies** — project the component dependency graph from the design spec onto tasks (task X depends on task Y if component X depends on component Y); fill the "Depends on" column
+2. **Decompose first** — load the `post-task` skill and run its pipeline (doc review → code check → grilling → spec → decomposition into vertical slices) to produce the task set. `post-task` owns task granularity, task composition, and the DoD постановки checklist. Then transcribe the approved task set into `task-decomposition.md`.
+3. **Project dependencies** — merge the blocking edges produced by `post-task` with the projection of the component dependency graph from the design spec onto tasks (task X depends on task Y if component X depends on component Y); fill the "Depends on" column
 4. **Order topologically** — sort tasks so every task follows its dependencies, regardless of subdomain; any non-Core dependency of a Core task is pulled forward into the Core window (Dependency Pull-Forward)
 5. **Human-only team** — estimate per task (× team velocity), aggregate per implementation phase
 6. **Agent-assisted team** — estimate per task (× agent velocity × iteration savings), aggregate per implementation phase
