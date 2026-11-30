@@ -81,3 +81,5 @@ Seven subagents implement the lifecycle groups; twelve skills encode individual 
 ## Skill usage requirement
 
 All agents must load the appropriate skill from `.opencode/skills/` before performing work in any role. Skills are the single source of truth for role procedures — do not infer workflows, checklists, or quality criteria from general knowledge.
+
+Whenever any task, ticket, issue, backlog item, or task decomposition is to be created or drafted, every agent must load and follow the `post-task` skill first — regardless of whether the request came from the user or another agent, who will execute the task, or the current project phase. This also applies when preparing task text in a file or message rather than publishing it to a tracker. Reuse approved existing inputs; do not bypass the skill for seemingly small or obvious tasks.
