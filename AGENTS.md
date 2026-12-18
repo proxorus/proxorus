@@ -25,15 +25,20 @@ This repo defines an **AI agent role matrix** for DDD-based software development
 5. No verification gate should be skipped: Customer Sign-Off → QA → Code Reviewer are all mandatory.
 6. Estimation is produced for both human-only and agent-assisted scenarios in parallel, and only after final design documents and task decomposition exist. Team composition and headcount proposals accompany estimates. AI Ops Engineer computes token budgets per role for the agent-assisted scenario after task decomposition. Present all of these (design, decomposition, estimates, staffing, token budgets) to the customer at the Sign-Off Gate.
 
+## Build and test
+
+- Run `npm ci` at the repository root to install the validation dependency, then run `npm test` for the repository checks.
+- OpenCode dependencies remain separate; install them with `npm install` from `.opencode/`.
+
 ## Conventions
 
-- No testing framework, linter, or formatter is configured. If one is added, update this file.
+- Tests use Node's built-in `node:test`; no third-party test framework, linter, or formatter is configured.
 - Commits should reference the spec's role matrix (e.g., "Implements [role] responsibilities for [subdomain]").
 - After writing or updating any project artifact (CONTEXT.md, ADRs, or any template output), run `node .opencode/scripts/md2html.js` to regenerate the HTML view in `html/`. `html/` is gitignored and derived from markdown — markdown is the source of truth.
 
 ## OpenCode agents & skills
 
-Seven subagents implement the lifecycle groups; twelve skills encode individual role procedures plus one orchestration skill.
+Seven subagents implement the lifecycle groups; twelve skills encode individual role procedures plus two orchestration/process skills.
 
 ### Agents (`.opencode/agents/`)
 | Agent | Model | Lifecycle group | Permission |
@@ -68,6 +73,7 @@ Seven subagents implement the lifecycle groups; twelve skills encode individual 
 | `system-designer` | Design | Standard |
 | `ai-ops-engineer` | AI Operations | Standard |
 | `project-starter` | Orchestration | High-Capability |
+| `post-task` | Task Posting | High-Capability |
 
 ### Templates (`.opencode/templates/`)
 `onboarding-report.md`, `scope-approval.md`, `sign-off-package.md`, `task-decomposition.md`, `design-spec.md`, `review-report.md`, `adr.md`, `ubiquitous-language-glossary.md`, `handoff-report.md`
@@ -76,4 +82,4 @@ Seven subagents implement the lifecycle groups; twelve skills encode individual 
 
 All agents must load the appropriate skill from `.opencode/skills/` before performing work in any role. Skills are the single source of truth for role procedures — do not infer workflows, checklists, or quality criteria from general knowledge.
 
-
+Whenever any task, ticket, issue, backlog item, or task decomposition is to be created or drafted, every agent must load and follow the `post-task` skill first — regardless of whether the request came from the user or another agent, who will execute the task, or the current project phase. This also applies when preparing task text in a file or message rather than publishing it to a tracker. Reuse approved existing inputs; do not bypass the skill for seemingly small or obvious tasks.

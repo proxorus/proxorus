@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Pre-commit hook: run `npm test` (agnix validation + node tests) before each commit.
+# If checks fail, abort the commit.
+#
+# This directory is versioned; activate it per-clone with:
+#   git config core.hooksPath hooks
+# (done automatically by `npm ci` via the `prepare` script)
+
+set -e
+
+echo "Running npm test..."
+npm test
+
+echo "Checks passed — commit proceeds."

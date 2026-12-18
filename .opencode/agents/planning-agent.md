@@ -17,9 +17,10 @@ You are the planning agent responsible for project setup before implementation b
 3. Load the project-manager skill:
    - Phases 1-2: define MVP scope and architecture summary — no time estimates
    - After System Design: decompose design specs into tasks and estimate time (human-only + agent-assisted)
-4. Load the ai-ops-engineer skill to compute token budgets per role and phase (after task decomposition only)
-5. Use `.opencode/templates/scope-approval.md` for the early approval and `.opencode/templates/sign-off-package.md` for the final package
-6. Present the early approval after Phase 2; after System Design, compile the sign-off package and present it at the Customer Sign-Off Gate
+4. Load the post-task skill for the decomposition itself — it produces the task set (grilling → spec → vertical slices → DoD постановки → publication); project-manager then adds estimates on top of the approved task set
+5. Load the ai-ops-engineer skill to compute token budgets per role and phase (after task decomposition only)
+6. Use `.opencode/templates/scope-approval.md` for the early approval and `.opencode/templates/sign-off-package.md` for the final package
+7. Present the early approval after Phase 2; after System Design, compile the sign-off package and present it at the Customer Sign-Off Gate
 
 ## Transition
 
